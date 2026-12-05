@@ -58,7 +58,7 @@ export default function Settings({ onBack }: { onBack: () => void }) {
             <button className="btn" disabled={!on} onClick={() => { setCalib(false); clearPanel() }}>Clear lights</button>
           </div>
           {!LOCAL_POSSIBLE && <p className="small muted" style={{ marginTop: 10 }}>On this website the lights are reached over the internet (🌍 Anywhere). For a no-internet option, open the Pixel Lab page stored on the lights at <span className="code">http://pixellab.local/pixel.htm</span>.</p>}
-          {mode === 'mqtt' && <p className="small muted" style={{ marginTop: 10 }}>Over the internet the lights update about 3 times a second. At home (on the lights' own page) they update about 15 times a second.</p>}
+          {mode === 'mqtt' && <p className="small muted" style={{ marginTop: 10 }}>Over the internet the lights update about 3 times a second. At home (on the lights' own page) they update about 8 times a second.</p>}
         </div>
         <div className="card">
           <h3>Brightness</h3>

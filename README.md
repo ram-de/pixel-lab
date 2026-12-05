@@ -10,7 +10,7 @@ A hands-on learning app for kids about the science inside screens: RGB light mix
 | Mode | Where | How | Speed |
 |---|---|---|---|
 | 🌍 Anywhere | any browser, any network | app → MQTT broker (wss) → WLED's MQTT client | ~3 updates/s |
-| 🏠 At home | page stored on the ESP32 (`/pixel.htm`), or `npm run dev`/`preview` on a computer at home | WebSocket to WLED, DDP realtime frames | ~15 updates/s |
+| 🏠 At home | page stored on the ESP32 (`/pixel.htm`), or `npm run dev`/`preview` on a computer at home | WebSocket to WLED, DDP realtime frames | ~8 updates/s |
 
 Lights code: [src/lib/lights.ts](src/lib/lights.ts). Broker: [broker/](broker/).
 

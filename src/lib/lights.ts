@@ -26,7 +26,11 @@ export const PANEL = 16
 export const PANEL_PX = PANEL * PANEL
 /** Highest brightness the app will ever ask for (of 255). Kind to eyes and to the power supply. */
 export const MAX_BRI = 128
-const MIN_GAP_MS = 66 // live updates at home: ~15 per second
+const MIN_GAP_MS = 66 // live updates at home: ~15 per second (small changes)
+// Measured on the panel: 15 full frames/s made WLED's replies jump to 500-800 ms (frames back up
+// inside the ESP32 = visible lag); 8 full frames/s stayed at ~10-30 ms. So at home the panel gets
+// at most 8 pictures a second (always the newest one).
+const FULL_GAP_MS = 125
 const MAX_WS_TEXT = 1350 // bytes per JSON WebSocket message (WLED's limit is 1428)
 const JSON_GAP_MS = { local: 400, mqtt: 300 } // pause between JSON commands
 const SETTLE_MS = 1200 // at home: store the picture this long after the last change
@@ -275,13 +279,35 @@ export function pictureCommand(f: Frame): Cmd {
 }
 
 let seq = 0
-/** WebSocket message for WLED: [2 = DDP] + 10-byte DDP header + 256 × RGB. */
-function ddpMessage(f: Frame) {
-  const out = new Uint8Array(1 + 10 + PANEL_PX * 3)
+let lastFullAt = 0
+
+/** One DDP message for WLED's WebSocket: [2 = DDP] + 10-byte header + RGB for `count` LEDs from `start`. */
+function ddpPacket(f: Frame, start: number, count: number, push: boolean) {
+  const out = new Uint8Array(11 + count * 3)
+  const off = start * 3, len = count * 3
   seq = (seq % 15) + 1
-  out.set([2, 0x41 /* DDP v1 + push */, seq, 0x0B /* RGB, 8 bit */, 1 /* display */, 0, 0, 0, 0, (PANEL_PX * 3) >> 8, (PANEL_PX * 3) & 255])
-  f.forEach((hex, i) => { const v = parseInt(hex, 16); out[11 + i * 3] = v >> 16; out[12 + i * 3] = (v >> 8) & 255; out[13 + i * 3] = v & 255 })
+  out.set([2, push ? 0x41 : 0x40 /* DDP v1 (+ push = show now) */, seq, 0x0B /* RGB, 8 bit */, 1 /* display */,
+    (off >>> 24) & 255, (off >>> 16) & 255, (off >>> 8) & 255, off & 255, len >> 8, len & 255])
+  for (let i = 0; i < count; i++) {
+    const v = parseInt(f[start + i], 16)
+    out[11 + i * 3] = v >> 16; out[12 + i * 3] = (v >> 8) & 255; out[13 + i * 3] = v & 255
+  }
   return out
+}
+
+/**
+ * Send the whole picture as one DDP frame, at most every FULL_GAP_MS.
+ * Returns how long to wait if it has to wait its turn (0 = sent).
+ * (Partial frames were tried on the panel on 2026-12-04 and the ESP32 stopped responding, so
+ * only whole frames are used: they never caused a problem at 8 per second.)
+ */
+function sendDdp(f: Frame): number {
+  const now = performance.now()
+  const wait = FULL_GAP_MS - (now - lastFullAt)
+  if (wait > 0) return wait
+  ws!.send(ddpPacket(f, 0, PANEL_PX, true))
+  lastFullAt = now
+  return 0
 }
 
 /** At home: store the finished picture as a normal (frozen) WLED picture and leave realtime mode. */
@@ -303,7 +329,8 @@ function flush() {
     sendJson('picture', pictureCommand(f)) // newest picture wins; paced by the JSON queue
     lastSettled = f
   } else {
-    ws!.send(ddpMessage(f))
+    const wait = sendDdp(f)
+    if (wait > 0) { timer = window.setTimeout(flush, wait); return } // a full frame waits its turn
     if (settleTimer !== null) clearTimeout(settleTimer)
     settleTimer = window.setTimeout(settle, SETTLE_MS)
   }

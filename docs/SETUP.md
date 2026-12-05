@@ -108,7 +108,7 @@ Tap **Connect**. The dot turns green ("Lights connected!") once the relay is rea
 
 ## 6. Local mode (no internet needed)
 
-The same app, stored on the ESP32, talking to the lights directly and faster (about 15 updates a second instead of about 3).
+The same app, stored on the ESP32, talking to the lights directly and faster (about 8 updates a second instead of about 3).
 
 1. Download `https://pixel.sidira.ai/downloads/pixel.htm.gz` (or build it yourself: `npm run build:wled` → `dist-wled/pixel.htm.gz`, about 110 KB).
 2. Open http://pixellab.local/edit, choose the file, click **Upload**. (If WLED asks for a settings PIN, unlock settings first.)

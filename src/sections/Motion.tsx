@@ -102,7 +102,7 @@ export default function Motion({ sec, onBack }: { sec: Section; onBack: () => vo
       prev.current = data; changed.current = ch
       frames.current = [...frames.current.slice(-5), f]
       frameNo++
-      if (panelRef.current) showFrame(toPanel(f, sim.current)) // the lights update at most ~15 times a second
+      if (panelRef.current) showFrame(toPanel(f, sim.current)) // the lights update at most ~8 times a second at home
       paint(f, big)
       return n
     }
@@ -201,7 +201,7 @@ export default function Motion({ sec, onBack }: { sec: Section; onBack: () => vo
               <button className={`btn ${res === 'smooth' ? 'on' : ''}`} onClick={() => setRes(r => r === 'chunky' ? 'smooth' : 'chunky')}>More pixels</button>
               <LightsButton on={onPanel} onChange={setOnPanel} label="Play on lights" />
             </div>
-            {onPanel && lights.on && <p className="small muted" style={{ marginTop: 8 }}>The lights can show about {lights.settings.mode === 'mqtt' ? 3 : 15} new pictures each second, so higher frame rates look the same there.</p>}
+            {onPanel && lights.on && <p className="small muted" style={{ marginTop: 8 }}>The lights can show about {lights.settings.mode === 'mqtt' ? 3 : 8} new pictures each second, so higher frame rates look the same there.</p>}
           </div>
         </div>
         <div className="stack">
