@@ -1,6 +1,6 @@
 # Pixel Lab
 
-A hands-on learning app for kids about the science inside screens: RGB light mixing, pixels, resolution, animation, and a pixel art studio. It can also show everything on a real 16 × 16 LED panel (ESP32 + WLED).
+A hands-on learning app for kids about the science inside screens: RGB light mixing, pixels, resolution, animation, a pixel art studio, and "Make It Move" (draw something, then animate it). It can also show everything on a real 16 × 16 LED panel (ESP32 + WLED).
 
 - **Live:** https://pixel.sidira.ai (installable on iPad: Share → Add to Home Screen; works offline)
 - **Setup guide (deploy, DNS, MQTT relay, WLED, local mode):** [docs/SETUP.md](docs/SETUP.md)

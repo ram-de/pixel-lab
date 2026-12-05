@@ -12,6 +12,7 @@ export interface Progress {
   rounds: number
   art: Artwork[]
   artDraft?: { size: number; pixels: (string | null)[] }
+  moveDraft?: { frames: (string | null)[][]; motion: 'none' | 'left' | 'right' | 'up' | 'down' | 'bounce'; fps: number }
 }
 
 const blank: Progress = { visited: {}, medals: { bronze: 0, silver: 0, gold: 0 }, bestScore: 0, mastered: {}, rounds: 0, art: [] }

@@ -10,6 +10,7 @@ import Motion from './sections/Motion'
 import Dictionary from './sections/Dictionary'
 import Quiz from './sections/Quiz'
 import Settings from './sections/Settings'
+import MakeItMove from './sections/MakeItMove'
 import { LightsDot } from './components/ui'
 import { useLights } from './lib/lights'
 
@@ -21,6 +22,7 @@ export const SECTIONS: Section[] = [
   { id: 'screen', title: 'Build a Screen', sub: 'Explore rows and columns', icon: 'grid', color: '#ffd447' },
   { id: 'art', title: 'Pixel Art Studio', sub: 'Draw your own pictures', icon: 'brush', color: '#a77bff' },
   { id: 'motion', title: 'Moving Pictures', sub: 'See how animation works', icon: 'film', color: '#ff9a3d' },
+  { id: 'move', title: 'Make It Move', sub: 'Draw it, then animate it', icon: 'move', color: '#5fe6f5' },
   { id: 'dictionary', title: 'Learning Dictionary', sub: 'Pixel words explained', icon: 'book', color: '#4a8bff' },
   { id: 'quiz', title: 'Science Quiz', sub: 'Earn learning medals', icon: 'trophy', color: '#ffd447' },
 ]
@@ -58,6 +60,7 @@ export default function App() {
       {sec && route === 'screen' && <BuildScreen sec={sec} onBack={back} />}
       {sec && route === 'art' && <ArtStudio sec={sec} onBack={back} />}
       {sec && route === 'motion' && <Motion sec={sec} onBack={back} />}
+      {sec && route === 'move' && <MakeItMove sec={sec} onBack={back} />}
       {sec && route === 'dictionary' && <Dictionary sec={sec} onBack={back} />}
       {sec && route === 'quiz' && <Quiz sec={sec} onBack={back} />}
     </div>

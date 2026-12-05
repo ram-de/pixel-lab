@@ -22,7 +22,7 @@ export function SimNote() {
   return <Note><b>Simulation:</b> these R, G, B stripes are a simplified picture. Real screens arrange their subpixels in many different shapes and patterns.</Note>
 }
 
-export type IconName = 'palette' | 'microscope' | 'monitor' | 'grid' | 'brush' | 'trophy' | 'film' | 'book' | 'back' | 'undo' | 'redo' | 'trash' | 'eraser' | 'pencil' | 'save' | 'download' | 'upload' | 'play' | 'pause' | 'fill' | 'bulb' | 'gear' | 'send'
+export type IconName = 'palette' | 'microscope' | 'monitor' | 'grid' | 'brush' | 'trophy' | 'film' | 'book' | 'back' | 'undo' | 'redo' | 'trash' | 'eraser' | 'pencil' | 'save' | 'download' | 'upload' | 'play' | 'pause' | 'fill' | 'bulb' | 'gear' | 'send' | 'move'
 
 export function Icon({ name, color = 'currentColor', size = 28 }: { name: IconName; color?: string; size?: number }) {
   const p = { fill: 'none', stroke: color, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -50,6 +50,7 @@ export function Icon({ name, color = 'currentColor', size = 28 }: { name: IconNa
     bulb: <path {...p} d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />,
     gear: <><circle {...p} cx="12" cy="12" r="3" /><path {...p} d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>,
     send: <path {...p} d="M4 12l16-8-6 16-3-6zM11 14l9-10" />,
+    move: <><rect {...p} x="3" y="8" width="8" height="8" rx="1.5" /><path {...p} d="M14 9h4M15 12h6M14 15h4M19 9.5l2 2.5-2 2.5" /></>,
   }
   return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden>{paths[name]}</svg>
 }
