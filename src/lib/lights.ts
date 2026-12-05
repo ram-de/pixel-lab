@@ -24,8 +24,11 @@ import type { MqttClient } from 'mqtt'
 
 export const PANEL = 16
 export const PANEL_PX = PANEL * PANEL
-/** Highest brightness the app will ever ask for (of 255). Kind to eyes and to the power supply. */
-export const MAX_BRI = 128
+/**
+ * Highest brightness the app will ever ask for (of 255): 40%. Kind to eyes and to the power supply.
+ * (A bright full panel at 50% reset the ESP32 on its 4 A supply; WLED's own limit is now 2500 mA too.)
+ */
+export const MAX_BRI = 102
 const MIN_GAP_MS = 66 // live updates at home: ~15 per second (small changes)
 // Measured on the panel: 15 full frames/s made WLED's replies jump to 500-800 ms (frames back up
 // inside the ESP32 = visible lag); 8 full frames/s stayed at ~10-30 ms. So at home the panel gets
@@ -65,6 +68,7 @@ const defaults: LightSettings = {
 function loadSettings(): LightSettings {
   try {
     const s = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } as LightSettings
+    s.bri = Math.max(1, Math.min(MAX_BRI, Math.round(Number(s.bri) || defaults.bri))) // older saves allowed up to 128
     if (s.mode === 'local' && !LOCAL_POSSIBLE) s.mode = 'off'
     return s
   } catch { return { ...defaults } }
