@@ -94,6 +94,8 @@ Click **Save**. Then **Info** should show MQTT as connected within a minute.
 
 Already done during setup (keep as is): **Config → 2D Configuration → Panel 0: 1st LED = Top / Right, Horizontal, Serpentine ✓, 16 × 16.**
 
+Also set during setup: **Config → LED Preferences → Maximum PSU Current = 2500 mA** (automatic brightness limiter on). The panel runs from a 5 V 4 A supply that also powers the ESP32; at 3500 mA a bright full-panel picture reset the ESP32. A 1000 µF capacitor across the panel's 5 V and GND and a short, thick power lead to the ESP32 help further.
+
 Recommended: in the Google Home app give the ESP32 a fixed address (**Wi-Fi → Settings → Advanced networking → DHCP IP reservations**, reserve `192.168.86.75`).
 
 ## 5. Connect the app
@@ -124,6 +126,7 @@ The same app, stored on the ESP32, talking to the lights directly and faster (ab
 
 ## Troubleshooting
 
+- **Panel goes dark and the lights disappear from Wi-Fi:** most likely the power supply dipped and the ESP32 reset. It should come back within a minute; if not, unplug it for 5 seconds. Keep Maximum PSU Current at 2500 mA.
 - **WLED's own page says "Connection to light failed!" and nothing responds:** the ESP32's web server is stuck. Unplug it for 5 seconds. (This happened during development when the app sent JSON commands too quickly. The app now sends at most one JSON command at a time, but if it happens again, tell us what you were doing.)
 - **Two devices showing different pictures:** the last device to change something wins. Nothing is resent in the background.
 - **Dot stays yellow "Waiting for the lights…" in Anywhere mode:** the relay is fine but WLED is not connected to it. Check step 4 and WLED's **Info** page.
