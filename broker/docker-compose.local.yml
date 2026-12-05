@@ -1,0 +1,10 @@
+# Local testing only: Mosquitto alone, with its WebSocket port on this computer (no HTTPS).
+#   docker compose -f docker-compose.local.yml up -d
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config

@@ -1,0 +1,27 @@
+# Pixel Lab MQTT relay. Start with:  MQTT_DOMAIN=mqtt.sidira.ai docker compose up -d
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # WLED (plain MQTT)
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    ports:
+      - "80:80"       # certificate checks + redirect to https
+      - "443:443"     # browsers: wss://$MQTT_DOMAIN
+    environment:
+      MQTT_DOMAIN: ${MQTT_DOMAIN:?set MQTT_DOMAIN, e.g. mqtt.sidira.ai}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [mosquitto]
+
+volumes:
+  mosquitto-data:
+  caddy-data:

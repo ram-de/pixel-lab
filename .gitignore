@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Source archive from the earlier session
+pixel-lab-source.zip
+
+# Broker logins (contain password hashes and household names)
+broker/mosquitto/config/passwd
+broker/mosquitto/config/acl
+broker/.local-test/
+
+# Local-mode build for the ESP32
+dist-wled

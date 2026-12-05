@@ -1,0 +1,5 @@
+# Gets a free HTTPS certificate for the relay address automatically (Let's Encrypt)
+# and forwards secure WebSocket connections to Mosquitto.
+{$MQTT_DOMAIN} {
+	reverse_proxy mosquitto:9001
+}
